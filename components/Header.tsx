@@ -91,9 +91,13 @@ export default function Header() {
         <div className="hidden lg:block">
           <Button
             asChild
-            className="rounded-md bg-accent-amber px-6 text-sm font-semibold text-white shadow-lg hover:bg-accent-amber-light"
+            className="group relative overflow-hidden rounded-full border border-accent-amber/40 bg-accent-amber/10 px-6 text-sm font-semibold text-white backdrop-blur-lg transition-all duration-300 hover:border-accent-amber/70 hover:bg-accent-amber/20 hover:shadow-[0_0_20px_rgba(255,159,67,0.3)] hover:scale-105"
           >
-            <Link href="#contact">Contact Us</Link>
+            <Link href="#contact" className="flex items-center gap-2">
+              {/* Animated shine sweep */}
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="relative">Contact Us</span>
+            </Link>
           </Button>
         </div>
 
@@ -130,10 +134,11 @@ export default function Header() {
             })}
             <Button
               asChild
-              className="mt-2 w-full rounded-md bg-accent-amber text-sm font-semibold text-white hover:bg-accent-amber-light"
+              className="group relative mt-2 w-full overflow-hidden rounded-full border border-accent-amber/40 bg-accent-amber/10 text-sm font-semibold text-white backdrop-blur-lg transition-all duration-300 hover:border-accent-amber/70 hover:bg-accent-amber/20 hover:shadow-[0_0_20px_rgba(255,159,67,0.3)]"
             >
-              <Link href="#contact" onClick={() => setMobileOpen(false)}>
-                Contact Us
+              <Link href="#contact" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2">
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="relative">Contact Us</span>
               </Link>
             </Button>
           </nav>
